@@ -3,7 +3,7 @@
 **Have the hard conversation once, before it counts.** SpeakEasy is a FaceTime-style rehearsal for an everyday conversation you have been putting off. You describe the situation or pick a starter character, review an editable fictional counterpart, and talk it through on a live video call. Afterward you get a short recap and can try the hard moment once more. It is a practice tool. It is not therapy, and it does not predict anyone real.
 
 - **App:** [speakeasyapp.tech](https://speakeasyapp.tech) (sign-in required; also at [conversation-practice-zeta.vercel.app](https://conversation-practice-zeta.vercel.app))
-- **Built at MHacks 2026** (October 3–4) by one person with coding agents. Main track: Actually Intelligent. Sponsor prizes: Best Project Built with ElevenLabs, and the .Tech domain prize.
+- **Built at MHacks 2026** (October 3–4) by one person with coding agents. Submitted to the Actually Intelligent main track and two sponsor prizes: Best Project Built with ElevenLabs and Best .Tech Domain Name.
 - **Devpost copy, judging pitch and the claims we don't make:** [DEMO-01](docs/tasks/DEMO-01-submission-prep.md)
 
 The static concept site at conversation-practice-site.vercel.app is older and is not the app.
@@ -27,15 +27,15 @@ Each practice starts fresh. SpeakEasy keeps no recording or transcript by defaul
 | ElevenLabs text-to-speech | The voice of every Tavus persona, the stand-in, and voice previews |
 | OpenAI Responses (structured output, `store: false`) | Editable setup drafts, the recap, and the goal check |
 | Supabase Auth and PostgreSQL | Sign-in, owner-scoped rows with row-level security, version-checked saves |
-| Zod, Vitest, Playwright | Validation of every request and model output; 792 unit tests; browser tests including a real-sign-in hero path |
+| Zod, Vitest, Playwright | Validation of every request and model output; 795 unit tests; browser tests including a real-sign-in hero path |
 
 The counterpart's context is built from an allowlist: role, traits, and the facts you shared. Private notes and unshared facts are not on it. Provider ids and secrets stay on the server, and CI checks that they are not in the client bundle.
 
 ## Status
 
-Production runs `main` `f61a5ad` (deployed ~12:03). CI passes: typecheck, 795 unit tests, build, client-bundle check, and Playwright. That commit adds [PR #102](https://github.com/esaba12/conversaton-practice/pull/102), a look-and-voice picker for a new practice, which has not been tried on a live call.
+A hackathon build from MHacks 2026 (October 3–4), live at [speakeasyapp.tech](https://speakeasyapp.tech). CI on `main` runs typecheck, 795 unit tests, the build, a check that no provider ids or secrets reach the client bundle, and Playwright.
 
-On October 4 at about 10:23 AM, the builder ran the current path live on the deployed app and reported that it all worked. That path was saved Jordan, Show me first, the call, the recap, and one retry, then a call using Alex's look and voice. The report is not itemized. At about 11:20 AM the builder ran another call on the redesigned app in production and reported "all was good." Sharing, chip-tone changes, Your data and video-loss handling are tested automatically and have not been checked live. Details: [STATUS.md](STATUS.md) and [LIVE-01](docs/tasks/LIVE-01-human-checks.md).
+The core path was run live on the deployed app on October 4: a saved counterpart, Show me first, the call, the recap and one retry, plus a call with another starter's look and voice. Sharing, chip-tone changes, Your data, video-loss handling and the look-and-voice picker for a new practice ([PR #102](https://github.com/esaba12/conversaton-practice/pull/102)) are covered by automated tests but have not been checked on a live call. Details: [STATUS.md](STATUS.md) and [LIVE-01](docs/tasks/LIVE-01-human-checks.md).
 
 ## Run it locally
 
